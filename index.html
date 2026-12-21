@@ -384,8 +384,25 @@ footer a{font-size:1em}footer .ig{font-size:calc(var(--u)*3)}footer .ig svg{widt
 .ib i,.ds9 i{font-size:1em}.ib i>b{font-size:.78em;min-width:6.4em}.ib u,.ds9 u,.demo.ds9 p{font-size:.92em}.ib em,.ds9 em{font-size:.86em!important}.ds9 h4{font-size:calc(var(--u)*2.3)}.ds9 i b{height:calc(var(--u)*1.8)}.ds9{gap:calc(var(--u)*.9)}
 .steps .v5 p{font-size:.92em;min-height:calc(var(--u)*2.9)}.v5 em{font-size:.86em}.v5 small{font-size:.84em}
 .leaf{grid-column:2;grid-row:1/3;align-self:center;justify-self:end;width:calc(var(--u)*43);box-sizing:border-box;padding:calc(var(--u)*4.4) calc(var(--u)*3) calc(var(--u)*2.4) calc(var(--u)*3.2);margin:0}.leaf .hd{font-size:calc(var(--u)*4);margin-bottom:calc(var(--u)*1.2)}.leaf button{font-size:calc(var(--u)*2.7);gap:calc(var(--u)*1.1);min-height:calc(var(--u)*3)}.leaf button svg{width:calc(var(--u)*3.2);height:calc(var(--u)*2.85)}.leaf ul{gap:calc(var(--u)*.85)}.leaf .ps{font-size:calc(var(--u)*2.6);margin-top:calc(var(--u)*1.5)}.bat{margin-top:calc(var(--u)*.6)}.bat svg{width:calc(var(--u)*8.4)}.bat em{font-size:calc(var(--u)*2.6)}.tape{width:calc(var(--u)*12);height:calc(var(--u)*3.3);top:calc(var(--u)*-1.5)}}
+
+/* ================= v12 scroll reveal ================= */
+main{overflow-x:clip}.me.dk{overflow:clip}
+[data-r]{animation:var(--rn,rRise) var(--rt,.75s) cubic-bezier(.2,.75,.25,1) var(--rd,0s) both paused}[data-r].rvgo{animation-play-state:running}
+@keyframes rRise{from{opacity:0;translate:0 38px}}
+@keyframes rFade{from{opacity:0}}
+@keyframes rWrite{from{clip-path:inset(-40% 103% -50% -8%)}to{clip-path:inset(-40% -12% -50% -8%)}}
+@keyframes rLeft{from{opacity:0;translate:-46px 26px;rotate:-3.5deg}}
+@keyframes rRight{from{opacity:0;translate:46px 26px;rotate:3.5deg}}
+@keyframes rSheet{from{opacity:0;translate:0 48px}}
+@keyframes rDeal{from{opacity:0;translate:130px 0;rotate:7deg}}
+@keyframes rDrop{0%{opacity:0;translate:0 -70px;rotate:-9deg;scale:1.07}65%{opacity:1;translate:0 5px;rotate:1.4deg;scale:1}100%{translate:0 0;rotate:0deg}}
+@keyframes rPhoto{from{opacity:0;scale:1.06}}
+[data-r=write]{--rn:rWrite;--rt:1.15s}[data-r=fade]{--rn:rFade}[data-r=left]{--rn:rLeft}[data-r=right]{--rn:rRight}[data-r=sheet]{--rn:rSheet;--rt:.8s}[data-r=deal]{--rn:rDeal;--rt:.8s}[data-r=drop]{--rn:rDrop;--rt:.8s}[data-r=photo]{--rn:rPhoto;--rt:1.2s;transform-origin:50% 100%}
+.qa .qs.rvhold{scroll-snap-type:none!important}/* first screen waits for its own fonts (max 1.5 s) so the title never jumps */
+.fw .hero,.fw .hero h1 span{animation-play-state:paused!important}.fw .hero :is(h1,p,a,nav,header),.fw header{opacity:0}
+.leaf.wait u{background-size:0 15px!important}.leaf.wait .fl9,.leaf.wait .tk{stroke-dashoffset:1.1!important}.leaf.wait .c{opacity:0!important}
 [hidden]{display:none!important}
-</style></head><body class="A">
+</style><script>(d=>{const c=d.documentElement,go=()=>c.classList.remove('fw');if(!d.fonts||!d.fonts.load)return;c.classList.add('fw');setTimeout(go,1500);Promise.all(['20px "Instrument Serif"','20px "Pinyon Script"','400 20px "Inter Tight"','600 20px "Inter Tight"'].map(f=>d.fonts.load(f))).then(go,go)})(document)</script></head><body class="A">
 <div id="home">
 <header class="hero h9"><nav class="top"><a class="name" href="#">Ustina</a><a class="link" href="#guides">Free guides</a><a class="btn" data-audit href="https://ig.me/m/ustina.co"><span>Get my free audit</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></i></a></nav><div class="pic"><img class="bg" src="hero.jpg" alt="Ustina on a light sofa"><img class="ar" src="arms.webp" alt=""></div><div class="pan"><h1><span>Your business,</span><span>running</span><span class="s">without you</span></h1><div class="side"><p class="bio">I build AI automations that take over your routine: messages, data, reports, stock.</p><div class="go"><a class="btn" data-audit href="https://ig.me/m/ustina.co"><span>Get my free audit</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></i></a><a class="gl" href="#guides"><i aria-hidden="true"><b>5</b><b>6</b><b>10</b></i><u><span class="n"></span> free guides</u></a></div></div></div></header>
 <main>
@@ -430,4 +447,19 @@ function route(){const l=location.hash=='#guides';$('#lib').hidden=!l;$('#home')
 addEventListener('hashchange',route);route();
 A('[data-audit]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const s=b.querySelector('span'),was=s.textContent,go=()=>location.href=b.href;if(!navigator.clipboard)return go();
  navigator.clipboard.writeText('AUDIT').then(()=>{s.textContent='AUDIT copied. Paste and send';setTimeout(go,1100);setTimeout(()=>s.textContent=was,4000)},go)}));
+
+/* scroll reveal */
+(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const H=document.getElementById('home')||document,Q=s=>[...H.querySelectorAll(s)],set=(s,k)=>Q(s).forEach(e=>e.dataset.r=k);
+set('main h2,main .sub,.nums9 dl>div,.pl>*,.docs .all,.me p,.cur,.act','rise');set('main h2 .s,.me h2','write');
+set('.pl>details[open]','fade');Q('.board>li').forEach((e,i)=>e.dataset.r=i%2?'right':'left');set('.steps>li','sheet');set('.qs .fl','deal');set('.me .bg','photo');set('.leaf','drop');set('.leaf li,.leaf .hd,.leaf .ps,.leaf .bat','write');
+Q('.qs').forEach(e=>e.classList.add('rvhold'));const leaf=H.querySelector('.leaf');if(leaf){leaf.classList.add('wait');leaf.addEventListener('pointerdown',()=>leaf.classList.remove('wait'))}
+const show=(e,d)=>{if(e.classList.contains('rvgo'))return;e.style.setProperty('--rd',d+'s');e.classList.add('rvgo')};
+const end=e=>{const t=e.target;if(t.dataset&&t.dataset.r&&/^r[A-Z]/.test(e.animationName)){delete t.dataset.r;t.classList.remove('rvgo');t.style.removeProperty('--rd')}};H.addEventListener('animationend',end);
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(x=>{const e=x.target,past=x.boundingClientRect.bottom<0&&x.boundingClientRect.height>0;if(!x.isIntersecting&&!past)return;io.unobserve(e);
+if(e.matches('.qs')){[...e.children].forEach((c,i)=>show(c,past?0:i*.11));setTimeout(()=>e.classList.remove('rvhold'),1500)}
+else if(e._w){e._w.forEach(c=>show(c,past?0:.12));if(e.dataset.r)show(e,0)}
+else if(e===leaf){show(e,0);e.querySelectorAll('[data-r]').forEach((c,i)=>show(c,past?0:.55+i*.13));setTimeout(()=>e.classList.remove('wait'),past?0:2100)}
+else show(e,past?0:Math.min(n++*.09,.5))})},{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+Q('[data-r]').forEach(e=>{if(e.closest('.leaf')||e.closest('.qs'))return;if(e.dataset.r=='write'){const w=e.matches('h2')?e.parentElement:e.closest('h2');(w._w=w._w||[]).push(e);io.observe(w)}else io.observe(e)});Q('.qs,.leaf').forEach(e=>io.observe(e))})();
 </script></body></html>
